@@ -1,0 +1,145 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-the-core-frontend-navigation-and-pages-home-highlight-categories-featured-recipes-category-listing-recipes-in-that-category-recipe-detail-page-all-required-sections-and-search-filter-page-or-integrated-search-ui-on-listing-pages",
+      "featureTitle": "Build the core frontend navigation and pages: Home (highlight categories + featured recipes), Category listing (recipes in that category), Recipe detail page (all required sections), and Search/Filter page (or integrated search UI on listing pages).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/components/layout/HeaderNav.tsx",
+        "frontend/src/pages/CategoryPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/RecipeDetailPage.tsx",
+        "frontend/src/pages/SearchPage.tsx",
+        "frontend/src/utils/slug.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-react-query-for-data-fetching-caching-and-provide-loading-empty-error-ui-states-for-recipe-lists-recipe-detail-and-search-results",
+      "featureTitle": "Use React Query for data fetching/caching and provide loading/empty/error UI states for recipe lists, recipe detail, and search results.",
+      "files": [
+        "frontend/src/components/feedback/EmptyState.tsx",
+        "frontend/src/components/feedback/ErrorState.tsx",
+        "frontend/src/hooks/queries/useCategoriesQuery.ts",
+        "frontend/src/hooks/queries/useRecipeQuery.ts",
+        "frontend/src/hooks/queries/useRecipeSearchQuery.ts",
+        "frontend/src/hooks/queries/useRecipesQuery.ts",
+        "frontend/src/pages/CategoryPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/RecipeDetailPage.tsx",
+        "frontend/src/pages/SearchPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-clean-elegant-feminine-warm-food-inspired-visual-theme-colors-typography-spacing-and-component-styling-and-apply-it-consistently-across-all-pages-mobile-first-responsive-avoid-a-blue-purple-dominant-palette",
+      "featureTitle": "Create a clean, elegant, feminine, warm food-inspired visual theme (colors, typography, spacing, and component styling) and apply it consistently across all pages (mobile-first responsive). Avoid a blue/purple-dominant palette.",
+      "files": [
+        "frontend/src/components/design/CategoryTile.tsx",
+        "frontend/src/components/design/RecipeCard.tsx",
+        "frontend/src/components/layout/AppLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-seo-friendly-structure-semantic-headings-descriptive-page-titles-and-readable-urls-for-categories-and-recipes-e-g-using-slugs-without-requiring-server-side-rendering",
+      "featureTitle": "Add basic SEO-friendly structure: semantic headings, descriptive page titles, and readable URLs for categories and recipes (e.g., using slugs) without requiring server-side rendering.",
+      "files": [
+        "frontend/src/hooks/useDocumentTitle.ts",
+        "frontend/src/pages/CategoryPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/RecipeDetailPage.tsx",
+        "frontend/src/pages/SearchPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-include-lightweight-performance-best-practices-suitable-for-a-static-react-frontend-code-splitting-for-routes-where-applicable-optimized-rendering-of-lists-and-ensure-generated-images-if-any-are-served-as-static-assets",
+      "featureTitle": "Include lightweight performance best practices suitable for a static React frontend: code-splitting for routes (where applicable), optimized rendering of lists, and ensure generated images (if any) are served as static assets.",
+      "files": [
+        "frontend/src/components/design/CategoryTile.tsx",
+        "frontend/src/components/design/RecipeList.tsx",
+        "frontend/src/pages/CategoryPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/SearchPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-a-minimal-content-strategy-in-the-ui-that-centers-women-and-home-cooks-with-supportive-confidence-building-copy-while-keeping-all-user-facing-text-in-english",
+      "featureTitle": "Provide a minimal content strategy in the UI that centers women and home cooks with supportive, confidence-building copy while keeping all user-facing text in English.",
+      "files": [
+        "frontend/src/components/feedback/EmptyState.tsx",
+        "frontend/src/content/copy.ts",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/SearchPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

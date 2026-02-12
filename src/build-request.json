@@ -1,0 +1,192 @@
+{
+  "kind": "build_request",
+  "title": "Core cooking website: recipes, categories, and search/filter with feminine mobile-first UI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement a recipe data model and persistence layer that supports: title, category (Rice, Meat, Fish, Vegetarian, Snacks, Desserts, Traditional Dishes), ingredients (name + measurement), preparation time, cooking time, step-by-step instructions, detailed spice mixing guidance (when/how to add spices), cooking tips/flavor enhancement suggestions, optional nutrition info, and an optional cover image URL/path.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a modern, responsive cooking website focused on women and home cooks.",
+          "Each recipe page must include: Ingredients list with measurements; Preparation time & cooking time; Step-by-step instructions; Detailed spice mixing explanation ...; Cooking tips ...; Nutrition information (optional)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes typed recipe records containing all listed fields, including optional nutrition and optional image reference.",
+        "Backend supports stable storage across canister upgrades (or uses stable structures appropriate for the template).",
+        "Seed the app with a small set of example recipes spanning at least 3 different categories so the UI is usable immediately."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Expose backend APIs to list categories, list recipes (with pagination or sensible limits), fetch a single recipe by id/slug, and search/filter recipes by: keyword, low spice, quick (under 30 minutes total), vegetarian, diabetic-friendly, beginner-friendly.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Recipe Management System Categories: Rice, Meat, Fish, Vegetarian, Snacks, Desserts, Traditional Dishes",
+          "Smart Search & Filter Filter by: Low spice; Quick recipes (under 30 minutes); Vegetarian; Diabetic-friendly; Beginner-friendly; Keyword search functionality"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There are backend methods to: (1) getCategories, (2) getRecipes with optional filter params, (3) getRecipe(id or slug).",
+        "Quick filter uses total time (prep + cook) < 30 minutes.",
+        "Filters can be combined (e.g., keyword + vegetarian + quick)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build the core frontend navigation and pages: Home (highlight categories + featured recipes), Category listing (recipes in that category), Recipe detail page (all required sections), and Search/Filter page (or integrated search UI on listing pages).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2"
+        ],
+        "quotes": [
+          "Option A: Build the core platform now (recipes, categories, search, UI).",
+          "Recipe browsing experience: recipe pages with ingredients (measurements), prep/cook time, step-by-step instructions, spice mixing guidance, and cooking tips"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can browse from Home -> Category -> Recipe detail.",
+        "Recipe detail page clearly renders: ingredients with measurements, prep time, cook time, steps, spice mixing guidance, and cooking tips; nutrition renders only if present.",
+        "Search UI supports keyword + the five filters and updates results without full page reloads."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Use React Query for data fetching/caching and provide loading/empty/error UI states for recipe lists, recipe detail, and search results.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Option A: Build the core platform now (recipes, categories, search, UI)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All recipe/category API calls are made via React Query hooks.",
+        "Each view has: loading skeleton or spinner, empty-state message when no recipes match, and an error message with a retry action when requests fail."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a clean, elegant, feminine, warm food-inspired visual theme (colors, typography, spacing, and component styling) and apply it consistently across all pages (mobile-first responsive). Avoid a blue/purple-dominant palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Clean, elegant, and feminine UI",
+          "Warm food-inspired color palette",
+          "Mobile-first responsive design"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Typography, color tokens, and common UI elements (buttons, inputs, cards, headings) look cohesive across the app.",
+        "Layouts are mobile-first and remain usable at typical breakpoints (mobile/tablet/desktop).",
+        "Primary UI styling is not dominated by blue/purple tones."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add basic SEO-friendly structure: semantic headings, descriptive page titles, and readable URLs for categories and recipes (e.g., using slugs) without requiring server-side rendering.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "SEO optimized structure"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each page sets a meaningful document title (Home, Category name, Recipe title, Search).",
+        "Recipe and category routes use readable identifiers (slugs) where feasible.",
+        "Pages use semantic markup (e.g., h1/h2 for main sections) for recipe content."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Include lightweight performance best practices suitable for a static React frontend: code-splitting for routes (where applicable), optimized rendering of lists, and ensure generated images (if any) are served as static assets.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Fast loading performance"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Route-level code is split or lazily loaded where it provides clear benefit (e.g., recipe detail/search views).",
+        "Recipe lists render efficiently (no unnecessary re-renders) and remain responsive with at least 100 recipes.",
+        "Any generated images are placed under frontend/public/assets/generated and referenced directly by the UI."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Provide a minimal content strategy in the UI that centers women and home cooks with supportive, confidence-building copy while keeping all user-facing text in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "focused on women and home cooks",
+          "Use English for any user-facing text in the build request."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All visible UI copy is in English.",
+        "Home and empty states use supportive, practical language aimed at home cooks without adding new product features."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in one main actor).",
+    "Do not modify any frontend files under immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Do not add non-Internet Computer databases or external backend services."
+  ],
+  "nonGoals": [
+    "User authentication, registration/login, and user dashboard.",
+    "Saving favorites, personal notes on recipes, and comment system.",
+    "Admin panel for adding/editing/deleting recipes, managing users/comments, or uploading media.",
+    "Print/download (PDF) functionality.",
+    "Video uploads/streaming.",
+    "PWA/Android compatibility.",
+    "Premium subscription section."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Warm, elegant homepage hero illustration featuring cooking elements (e.g., spices, herbs, cookware) in a feminine, food-inspired palette (hero-cooking.dim_1600x900.png)",
+      "Set of 7 minimal category icon illustrations (rice, meat, fish, vegetarian, snacks, desserts, traditional dish) with consistent style and warm palette (category-icons-set.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build a modern, responsive cooking website focused on women and home cooks with recipes, categories, and search/filters (core MVP first)."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Prefer clean, elegant, feminine UI with a warm food-inspired palette; mobile-first responsive design; English user-facing text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

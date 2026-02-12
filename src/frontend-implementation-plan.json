@@ -1,0 +1,296 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Cooking recipes frontend: navigation, search/filters, React Query, SEO, performance, and warm feminine theme",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Create core pages and navigation: Home (categories + featured), Category listing, Recipe detail (all required sections), and Search/Filter experience.",
+      "acceptanceCriteria": [
+        "Users can browse from Home -> Category -> Recipe detail.",
+        "Recipe detail page clearly renders: ingredients with measurements, prep time, cook time, steps, spice mixing guidance, and cooking tips; nutrition renders only if present.",
+        "Search UI supports keyword + the five filters and updates results without full page reloads."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level app shell with route layout and navigation wiring for Home, Category, Recipe detail, and Search pages (including readable URLs via slugs)."
+        },
+        {
+          "path": "frontend/src/routes/routes.tsx",
+          "operation": "create",
+          "description": "Add a dedicated route configuration with route-level lazy loading for Category, RecipeDetail, and Search views to support navigation and performance."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a reusable mobile-first layout (header + main container + footer) used by all pages; use shadcn-ui primitives (e.g., button, input, card) for consistent structure. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/HeaderNav.tsx",
+          "operation": "create",
+          "description": "Implement header navigation with a prominent search entry point and category access; use shadcn-ui components for accessible buttons/inputs/menus. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Build Home view: hero section using the generated hero image, category highlights (with icon set), and a featured recipes section (sensible limit). Use shadcn-ui card/badge components for recipe/category tiles. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "create",
+          "description": "Build Category listing view showing recipes for the selected category, with integrated filter/search affordances or a link to Search. Use shadcn-ui card + skeleton for list display. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/RecipeDetailPage.tsx",
+          "operation": "create",
+          "description": "Build Recipe detail view rendering: title, cover image (if present), category, prep/cook/total time, ingredient list (name + measurement), step-by-step instructions, spice guidance, cooking tips, and nutrition info only when present; use semantic sections and shadcn-ui typography helpers where appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SearchPage.tsx",
+          "operation": "create",
+          "description": "Build Search/Filter view with keyword + low spice + quick + vegetarian + diabetic-friendly + beginner-friendly controls; results update client-side without full reload; use shadcn-ui input, checkbox/switch, and card components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/slug.ts",
+          "operation": "create",
+          "description": "Add slug utilities to map categories and recipes to readable URLs (e.g., parse/build slugs and route params) to support navigation between pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Use React Query for recipe/category data fetching with loading/empty/error states and retry actions.",
+      "acceptanceCriteria": [
+        "All recipe/category API calls are made via React Query hooks.",
+        "Each view has: loading skeleton or spinner, empty-state message when no recipes match, and an error message with a retry action when requests fail."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/recipesClient.ts",
+          "operation": "create",
+          "description": "Create a small client wrapper that calls the existing backend actor methods (categories, recipe lists, recipe detail, search) and normalizes parameters for the UI."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useCategoriesQuery.ts",
+          "operation": "create",
+          "description": "Add a React Query hook for fetching categories; keep the hook API stable for Home, nav, and filters."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useRecipesQuery.ts",
+          "operation": "create",
+          "description": "Add a React Query hook for fetching recipe lists with sensible limits/offsets, used by Home and Category listing views."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useRecipeQuery.ts",
+          "operation": "create",
+          "description": "Add a React Query hook for fetching a single recipe for the detail page, keyed by id/slug-derived identifier."
+        },
+        {
+          "path": "frontend/src/hooks/queries/useRecipeSearchQuery.ts",
+          "operation": "create",
+          "description": "Add a React Query hook for search/filter queries with combinable filters and keyword, used by Search page (and optionally listing pages)."
+        },
+        {
+          "path": "frontend/src/components/feedback/Loaders.tsx",
+          "operation": "create",
+          "description": "Create reusable loading UI (skeleton/spinner) for lists and detail; use shadcn-ui skeleton/spinner patterns where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/feedback/EmptyState.tsx",
+          "operation": "create",
+          "description": "Create a reusable empty state component with supportive copy and optional action (e.g., clear filters). Use shadcn-ui card/button for presentation. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/feedback/ErrorState.tsx",
+          "operation": "create",
+          "description": "Create a reusable error state with a retry action wired to React Query refetch. Use shadcn-ui alert/button components if present. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Wire React Query hooks into Home (categories + featured recipes) and render loading/empty/error states using shared feedback components."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "modify",
+          "description": "Wire React Query hooks into Category listing and render loading/empty/error states using shared feedback components."
+        },
+        {
+          "path": "frontend/src/pages/RecipeDetailPage.tsx",
+          "operation": "modify",
+          "description": "Wire React Query hook into Recipe detail and render loading/error states; handle null/missing recipe with a friendly not-found message."
+        },
+        {
+          "path": "frontend/src/pages/SearchPage.tsx",
+          "operation": "modify",
+          "description": "Wire React Query search hook into Search page and render loading/empty/error states; ensure filter changes update results without full reload."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement a clean, feminine, warm food-inspired theme (mobile-first) applied consistently; avoid blue/purple-dominant palette.",
+      "acceptanceCriteria": [
+        "Typography, color tokens, and common UI elements (buttons, inputs, cards, headings) look cohesive across the app.",
+        "Layouts are mobile-first and remain usable at typical breakpoints (mobile/tablet/desktop).",
+        "Primary UI styling is not dominated by blue/purple tones."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global theme tokens and base styles (CSS variables consumed by Tailwind/shadcn-ui), selecting warm neutrals and food-inspired accents (e.g., terracotta, saffron, warm cream) and avoiding blue/purple-dominant tones."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions as needed to support the warm palette, typography scale, and consistent radii/shadows for a feminine, elegant look."
+        },
+        {
+          "path": "frontend/src/components/design/RecipeCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable recipe card component (title, category badge, time chips, optional image) styled consistently with the theme; use shadcn-ui card/badge/button primitives. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/design/CategoryTile.tsx",
+          "operation": "create",
+          "description": "Create a reusable category tile component that can display a category icon (from the generated icon set) and category name in a warm, minimal style; use shadcn-ui card/button primitives. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent spacing, max-width container behavior, and typography classes for mobile-first layouts across all pages."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Apply the new design components (CategoryTile/RecipeCard) and theme spacing/typography to ensure cohesive warm, feminine visuals."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add SEO-friendly structure: semantic headings, page titles, and readable URLs (slugs) without SSR.",
+      "acceptanceCriteria": [
+        "Each page sets a meaningful document title (Home, Category name, Recipe title, Search).",
+        "Recipe and category routes use readable identifiers (slugs) where feasible.",
+        "Pages use semantic markup (e.g., h1/h2 for main sections) for recipe content."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDocumentTitle.ts",
+          "operation": "create",
+          "description": "Create a small hook to set document.title per view (Home, Category, Recipe, Search) without SSR."
+        },
+        {
+          "path": "frontend/src/routes/routes.tsx",
+          "operation": "modify",
+          "description": "Ensure routes use readable identifiers for categories and recipes (slug-based params) and that navigation helpers generate consistent URLs."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Add semantic headings (h1/h2) and set document title for Home via the document title hook."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "modify",
+          "description": "Set document title to the category name and ensure semantic headings for the listing sections."
+        },
+        {
+          "path": "frontend/src/pages/RecipeDetailPage.tsx",
+          "operation": "modify",
+          "description": "Set document title to the recipe title and ensure semantic structure (h1 for recipe title; h2 for Ingredients, Instructions, Spice guidance, Tips, Nutrition)."
+        },
+        {
+          "path": "frontend/src/pages/SearchPage.tsx",
+          "operation": "modify",
+          "description": "Set document title to Search and ensure headings describe filters and results sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply lightweight performance best practices: route code-splitting, efficient list rendering, and static asset usage for generated images.",
+      "acceptanceCriteria": [
+        "Route-level code is split or lazily loaded where it provides clear benefit (e.g., recipe detail/search views).",
+        "Recipe lists render efficiently (no unnecessary re-renders) and remain responsive with at least 100 recipes.",
+        "Any generated images are placed under frontend/public/assets/generated and referenced directly by the UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/routes/routes.tsx",
+          "operation": "modify",
+          "description": "Implement route-level lazy loading for heavier pages (Recipe detail, Search) and keep initial bundle lean."
+        },
+        {
+          "path": "frontend/src/components/design/RecipeList.tsx",
+          "operation": "create",
+          "description": "Create an optimized recipe list component (stable keys, memoized cards where appropriate) to keep rendering responsive for 100+ items; uses RecipeCard. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "modify",
+          "description": "Use the shared RecipeList component to reduce re-render churn and keep list rendering efficient."
+        },
+        {
+          "path": "frontend/src/pages/SearchPage.tsx",
+          "operation": "modify",
+          "description": "Use the shared RecipeList component and ensure UI state updates (keyword/filters) are local and efficient."
+        },
+        {
+          "path": "frontend/public/assets/generated/hero-cooking.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero illustration as a static asset for the homepage."
+        },
+        {
+          "path": "frontend/public/assets/generated/category-icons-set.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated category icon set image as a static asset for category navigation/tiles."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/hero-cooking.dim_1600x900.png in the hero section and use frontend/public/assets/generated/category-icons-set.dim_1024x1024.png for category visuals."
+        },
+        {
+          "path": "frontend/src/components/design/CategoryTile.tsx",
+          "operation": "modify",
+          "description": "Wire category icon rendering to use frontend/public/assets/generated/category-icons-set.dim_1024x1024.png (consistent cropping/positioning per category) while keeping the UI accessible."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add supportive, confidence-building English UI copy aimed at women and home cooks (no new features).",
+      "acceptanceCriteria": [
+        "All visible UI copy is in English.",
+        "Home and empty states use supportive, practical language aimed at home cooks without adding new product features."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/copy.ts",
+          "operation": "create",
+          "description": "Centralize user-facing UI strings (English-only) for headings, helper text, and empty states to keep tone consistent and confidence-building."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Update Home hero and section copy to be supportive and practical for home cooks (English-only), without introducing new product features."
+        },
+        {
+          "path": "frontend/src/components/feedback/EmptyState.tsx",
+          "operation": "modify",
+          "description": "Use confidence-building English empty-state messaging (e.g., suggest adjusting filters/keyword) while staying within existing feature scope."
+        },
+        {
+          "path": "frontend/src/pages/SearchPage.tsx",
+          "operation": "modify",
+          "description": "Ensure all filter labels, helper text, and result summaries are English-only and supportive in tone."
+        }
+      ]
+    }
+  ]
+}

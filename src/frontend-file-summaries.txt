@@ -1,0 +1,23 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for home, category, recipe detail, and search pages, all wrapped in the AppLayout component.",
+  "frontend/src/components/layout/AppLayout.tsx": "Root layout component providing consistent header navigation, main content area with Outlet for child routes, and footer with attribution link including UTM tracking and a heart icon from lucide-react.",
+  "frontend/src/components/layout/HeaderNav.tsx": "Sticky header navigation with site branding, search input, and category dropdown menu using shadcn/ui components.",
+  "frontend/src/pages/HomePage.tsx": "Home page featuring a hero section with generated image, category tiles grid, and featured recipes section with supportive copy for home cooks.",
+  "frontend/src/pages/CategoryPage.tsx": "Category listing page displaying all recipes for a selected category with back navigation, loading states, and empty state handling.",
+  "frontend/src/pages/RecipeDetailPage.tsx": "Detailed recipe view showing all recipe information including ingredients with measurements, step-by-step instructions, spice guidance, cooking tips, and optional nutrition info in semantic sections.",
+  "frontend/src/pages/SearchPage.tsx": "Search and filter page with sidebar containing keyword search and five filter checkboxes (low spice, quick, vegetarian, diabetic-friendly, beginner-friendly) and results grid.",
+  "frontend/src/components/design/RecipeCard.tsx": "Reusable recipe card component displaying recipe image, title, category badge, time information, and hover effects for list views.",
+  "frontend/src/components/design/CategoryTile.tsx": "Category tile component with icon and label, featuring warm gradient background and hover effects for category navigation.",
+  "frontend/src/components/design/RecipeList.tsx": "Optimized recipe list component rendering a responsive grid of RecipeCard components with stable keys for efficient rendering.",
+  "frontend/src/components/feedback/ErrorState.tsx": "Reusable error state component with icon, message, and retry button for handling API errors gracefully.",
+  "frontend/src/components/feedback/EmptyState.tsx": "Reusable empty state component with icon, title, message, and optional action for displaying when no results are found.",
+  "frontend/src/hooks/queries/useCategoriesQuery.ts": "React Query hook for fetching all recipe categories from the backend with infinite stale time.",
+  "frontend/src/hooks/queries/useRecipesQuery.ts": "React Query hooks for fetching paginated recipes and filtering recipes by category from the backend.",
+  "frontend/src/hooks/queries/useRecipeQuery.ts": "React Query hook for fetching a single recipe by ID from the backend.",
+  "frontend/src/hooks/queries/useRecipeSearchQuery.ts": "React Query hook for searching recipes with keyword and multiple combinable filters (low spice, quick, vegetarian, diabetic-friendly, beginner-friendly).",
+  "frontend/src/hooks/useDocumentTitle.ts": "Custom hook to set the document title for each page for SEO purposes.",
+  "frontend/src/utils/slug.ts": "Utility functions for converting between Category enum values, URL slugs, and human-readable labels for routing and display.",
+  "frontend/src/content/copy.ts": "Centralized English UI copy for all user-facing text including hero, categories, search, empty states, and error messages with supportive tone for home cooks.",
+  "frontend/src/index.css": "Global styles with warm, feminine OKLCH color palette featuring terracotta/saffron primary colors, soft cream secondaries, and warm neutrals for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with warm color tokens, custom border radii, soft shadows, and typography settings for the feminine cooking website aesthetic."
+}

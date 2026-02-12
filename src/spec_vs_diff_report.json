@@ -1,0 +1,117 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T07:20:53.688Z",
+  "summary": "Diff adds a new Motoko backend actor with recipe/category types and query methods, plus a new React (TanStack Router + React Query) frontend structure with design components, query hooks, and at least a Category page with loading/empty/error states and document title handling. Several BuildRequest requirements appear only partially implemented or are not evidenced in the diff (notably backend stable persistence/seed data, slug-based fetching, quick filter semantics, and required generated image assets). Some unrequested authentication infrastructure (Internet Identity) is also introduced.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend supports stable storage across canister upgrades (or uses stable structures appropriate for the template).",
+      "reason": "The backend uses an in-memory Map (\"let recipes = Map.empty<Text, Recipe>();\") with no stable variables or upgrade hooks shown in the diff.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Seed the app with a small set of example recipes spanning at least 3 different categories so the UI is usable immediately.",
+      "reason": "No seeding/initialization logic is shown; recipes Map starts empty and there is only an addRecipe method that must be called externally.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Fetch a single recipe by id/slug (getRecipe(id or slug)).",
+      "reason": "Only getRecipeById(id : Text) is evidenced; no slug field on Recipe and no get-by-slug method is shown.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx (route uses /recipe/$recipeId)"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Quick filter uses total time (prep + cook) < 30 minutes.",
+      "reason": "Backend Recipe includes an isQuick boolean and search filters on recipe.isQuick, rather than deriving quickness from prepTime + cookTime.",
+      "evidence": [
+        "backend/main.mo (Recipe has isQuick : Bool; searchRecipes matchesQuick uses recipe.isQuick)"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Recipe and category routes use readable identifiers (slugs) where feasible.",
+      "reason": "Category route uses a slug (/category/$categorySlug), but recipe route is /recipe/$recipeId and the backend data model shown does not include a slug field.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Route-level code is split or lazily loaded where it provides clear benefit (e.g., recipe detail/search views).",
+      "reason": "Routes import pages directly (HomePage, CategoryPage, RecipeDetailPage, SearchPage) with no lazy/dynamic imports evidenced.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Any generated images are placed under frontend/public/assets/generated and referenced directly by the UI (hero illustration and category icons set).",
+      "reason": "No assets under frontend/public/assets/generated are shown in the diff, and the UI uses lucide-react icons for categories rather than provided/generated illustration assets.",
+      "evidence": [
+        "frontend/src/components/design/CategoryTile.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Introduced Internet Identity authentication infrastructure (provider + identity-aware actor creation), despite authentication being a stated non-goal.",
+      "reason": "BuildRequest explicitly lists authentication/registration/login as non-goals, but the diff includes an InternetIdentityProvider and identity-based actor configuration.",
+      "evidence": [
+        "frontend/src/main.tsx",
+        "frontend/src/hooks/useInternetIdentity.ts (added, truncated)",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Added a backend mutating method addRecipe for inserting recipes.",
+      "reason": "BuildRequest only requires read/query APIs for categories/recipes and search/filter; an add/create API is not requested (and admin CRUD is a non-goal).",
+      "evidence": [
+        "backend/main.mo (public shared func addRecipe)"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/design/CategoryTile.tsx",
+    "frontend/src/components/design/RecipeCard.tsx",
+    "frontend/src/components/design/RecipeList.tsx",
+    "frontend/src/components/feedback/EmptyState.tsx",
+    "frontend/src/components/feedback/ErrorState.tsx",
+    "frontend/src/components/layout/AppLayout.tsx",
+    "frontend/src/components/layout/HeaderNav.tsx",
+    "frontend/src/content/copy.ts",
+    "frontend/src/hooks/queries/useCategoriesQuery.ts",
+    "frontend/src/hooks/queries/useRecipeQuery.ts",
+    "frontend/src/hooks/queries/useRecipeSearchQuery.ts",
+    "frontend/src/hooks/queries/useRecipesQuery.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useDocumentTitle.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CategoryPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/RecipeDetailPage.tsx",
+    "frontend/src/pages/SearchPage.tsx",
+    "frontend/src/utils/slug.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
